@@ -1,4 +1,5 @@
 
+import re
 from datetime import date
 
 MIN_DAYS = 90
@@ -17,7 +18,7 @@ def check_leave(employee, as_of):
 
     elif tenure < MIN_DAYS:
         eligible = False
-        reason = "Minimum 90 days not completed"
+        reason = f"Minimum {MIN_DAYS} days not completed"
 
     else:
         eligible = False
@@ -29,3 +30,8 @@ def check_leave(employee, as_of):
         "balance": balance,
         "reason": reason
     }
+
+
+def mentions_other_employee(question, employee_id):
+    found = re.findall(r"\bE[\s-]?(\d{3})\b", question.upper())
+    return any("E" + number != employee_id for number in found)

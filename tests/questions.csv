@@ -1,0 +1,16 @@
+question,language,expected_source,expected_page,expected_answer
+"If I feel unwell and cannot work, how many days off can I take?",en,P03,1,10 days
+"After having a baby, how many weeks can a mother take off?",en,P06,2,26 weeks
+"If I resign after confirmation, how much notice do I need to give?",en,P04,1,60 calendar days
+How long do I have to submit a business expense claim?,en,P05,1,30 calendar days
+When can I get a replacement for my company laptop?,en,P06,3,4 years
+"How much can a confirmed employee spend on professional learning each year?",en,P06,3,"INR 40,000"
+Agar main bimar ho jaun toh kitne din ki chhutti le sakti hoon?,hi,P03,1,10 days
+Delivery ke baad mother ko kitne hafton ki leave milti hai?,hi,P06,2,26 weeks
+Probation ke dauran resign karne par kitne din ka notice dena hota hai?,hi,P04,1,15 calendar days
+Business expense claim submit karne ke liye kitna time milta hai?,hi,P05,1,30 calendar days
+Company laptop ka password minimum kitne characters ka hona chahiye?,hi,P06,3,14 characters
+Junior role ke liye successful referral par kitna bonus milta hai?,hi,P06,4,"INR 25,000"
+What is the company's dress code policy?,en,NONE,0,Not in documents
+Office mein formal clothes pehenna compulsory hai kya?,hi,NONE,0,Not in documents
+Does the company provide transport for employees?,en,NONE,0,Not in documents
