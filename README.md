@@ -1,14 +1,40 @@
-# HR-Intelligence-Assistant
-AI-powered HR Intelligence Assistant
+# HR Intelligence Assistant
 
-### Retrieval Limitations
+A personal prototype that answers HR policy questions in English and Hinglish with sources, and checks paid leave eligibility from a SQL database.
 
-The current retrieval system uses vector similarity search to find the top 3 matching chunks for a query.
+![Leave check demo](demo.png)
 
-During testing, the system returned relevant results for the sick leave query. However, the dress code query returned unrelated information about working hours and emergency leave.
+## How it works
+1. Streamlit sends the question and the selected employee ID to the agent.
+2. Code blocks questions that mention another employee's ID, before the LLM is called.
+3. Gemini chooses a tool: policy search (ChromaDB) or leave check (SQLite and Python rules).
+4. Gemini writes the answer from the tool result, with a source for policy answers.
 
-This happens because vector search returns the closest matches even when none of them directly answer the question.
+Leave eligibility is calculated in Python, not by the LLM.
 
-A similarity score alone is not enough to determine whether a result is relevant. For example, the maternity leave query scored 0.786, while the unrelated dress code query scored 0.769.
+## Results (15-question test set)
+| Test | Result |
+|---|---|
+| Keyword search, correct page in top 3 | [X]/12 |
+| Embedding search, correct page in top 3 | [X]/12 |
+| Agent answers correct (checked by hand) | 15/15 |
 
-The next step is to evaluate the retrieved content before generating an answer, so the system can avoid providing unsupported information.
+## What I learned
+- A similarity cutoff could not separate answerable from unanswerable questions, so the LLM reads the results and can return NOT_FOUND.
+- The agent once gave E002's result under E001's name. I added a check in code and tests for it.
+
+## Run it
+Create a `.env` file with `GEMINI_API_KEY=your_key`, then:
+```
+python -m pip install -r requirements.txt
+python seed_db.py
+python ingest.py
+python -m pytest -q
+python -m streamlit run app.py
+```
+
+## Limitations
+- The employee selector is not a real login.
+- Employee IDs are blocked in code, but names depend on the LLM.
+- The test set is small, and all data is fictional.
+- Policies were generated with AI. AI was also used for starter code and review.
