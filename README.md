@@ -1,6 +1,6 @@
 # HR Intelligence Assistant
 
-A personal prototype that answers HR policy questions in English and Hinglish with sources, and checks paid leave eligibility from a SQL database.
+A personal prototype that answers HR policy questions in English and Roman English with sources, and checks paid leave eligibility from a SQL database.
 
 ![Leave check demo](demo.png)
 
@@ -15,8 +15,8 @@ Leave eligibility is calculated in Python, not by the LLM.
 ## Results (15-question test set)
 | Test | Result |
 |---|---|
-| Keyword search, correct page in top 3 | [X]/12 |
-| Embedding search, correct page in top 3 | [X]/12 |
+| Keyword search, correct page in top 3 | [11]/12 |
+| Embedding search, correct page in top 3 | [11]/12 |
 | Agent answers correct (checked by hand) | 15/15 |
 
 ## What I learned
